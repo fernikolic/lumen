@@ -1,0 +1,86 @@
+/* Generated from tokens.json by tools/tokens.mjs. Don't edit this file: change tokens.json and run `node tools/tokens.mjs`.
+   Loaded first: base.css, components.css, pages.css and tv.css build on these values. */
+:root {
+  color-scheme: dark;
+
+  /* The palette itself. These names are never redefined anywhere, so any rule can lean on them. */
+  --c-bg: #100e0c;
+  --c-surface: #1a1714;
+  --c-surface2: #25211d;
+  --c-surface3: #312c27;
+  --c-ivory: #f2ede4;
+  --c-text2: #d2cbbf;
+  --c-muted: #a39b8f;
+  --c-faint: #8a8378;
+  --c-accent: #f0aa50;
+  --c-accent-ink: #1a1206;
+  --c-live: #c43138;
+  --c-live-text: #f2686c;
+  --c-danger-fill: #b92f34;
+  --c-ok: #5cc489;
+  --c-ivory-rgb: 242, 237, 228;
+  --c-bg-rgb: 16, 14, 12;
+  --c-surface2-rgb: 37, 33, 29;
+  --c-accent-rgb: 240, 170, 80;
+  --c-live-rgb: 196, 49, 56;
+
+  /* What the stylesheet asks for by role. */
+  --bg: var(--c-bg); --wall: var(--c-bg); --wall-hi: var(--c-bg); --wall-lo: var(--c-bg);
+  --surface: var(--c-surface); --surface-2: var(--c-surface2); --surface-3: var(--c-surface3);
+  --text: var(--c-ivory); --text-2: var(--c-text2); --muted: var(--c-muted); --faint: var(--c-faint);
+  --fg: var(--c-ivory-rgb); --ink: var(--c-bg-rgb);
+  --line: rgba(var(--c-ivory-rgb), 0.1); --line-2: rgba(var(--c-ivory-rgb), 0.16); --line-3: rgba(var(--c-ivory-rgb), 0.28);
+  --accent: var(--c-accent); --accent-ink: var(--c-accent-ink);
+  --live: var(--c-live); --live-text: var(--c-live-text); --danger: var(--c-live-text); --danger-fill: var(--c-danger-fill);
+  --ok: var(--c-ok); --star: var(--c-text2); --ring: var(--c-ivory); --beam: var(--c-accent); --amber: var(--c-accent);
+
+  /* Focus is light: an ivory edge and an amber glow that falls below the control. */
+  --focus: 0 0 0 3px var(--c-ivory), 0 14px 44px -6px rgba(var(--c-accent-rgb), 0.55);
+  --focus-scale: 1.06;
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: ui-serif, "New York", "Iowan Old Style", "Palatino Linotype", "Noto Serif", Georgia, serif;
+  --mono: var(--font);
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-bold: 700;
+  --fs-caption: 12px;
+  --fs-body: 14px;
+  --fs-label: 15px;
+  --fs-row: 20px;
+  --fs-page: 32px;
+  --fs-display: 56px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --r-tile: 8px;
+  --r-sheet: 16px;
+  --r-badge: 4px;
+
+  --t-focus: 120ms;
+  --t-panel: 240ms;
+  --t-page: 400ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --gutter: clamp(32px, 4vw, 60px);
+  --safe-y: 0px;
+  --tile-w: clamp(200px, 17vw, 280px);
+}
+
+/* The TV: bigger type (the page is laid out 1280px wide; on a 1080p screen each px is 1.5 screen px) and the 5% safe area. */
+body.tv {
+  --fs-caption: 16px;
+  --fs-body: 18px;
+  --fs-label: 20px;
+  --fs-row: 24px;
+  --fs-page: 36px;
+  --fs-display: 56px;
+  --safe-x: 64px;
+  --safe-y: 36px;
+}

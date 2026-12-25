@@ -1,0 +1,359 @@
+/* Lumen's stylesheet, part 4 of 4: the TV layout (body.tv, set for the Android app and ?tv) and anything that has to win over it.
+   Focus on a TV comes from the remote: the lit object (ivory edge, amber glow) and the lit row (ivory fill, dark type). */
+body.tv .kbd, body.tv .tile-more, body.tv [data-mscroll], body.tv .pal-foot, body.tv .menu-item .k { display: none !important; }
+body.tv :focus-visible, body.tv :focus { outline: 3px solid var(--ring); outline-offset: 4px; }
+body.tv .tile:focus .card, body.tv .ptile:focus .poster { outline-offset: 3px; }
+body.tv .tile:focus, body.tv .ptile:focus { outline: none; }
+body.tv .nav button:focus { outline: none; background: var(--c-ivory); color: var(--accent-ink); }
+body.tv-controls .watch-ui { opacity: 1 !important; pointer-events: auto !important; }
+html.native { background: transparent; }
+html.native .screen { background: transparent; }
+html.native .screen[data-state="playing"] .ambient, html.native .screen[data-state="loading"] .ambient { opacity: 0; }
+html.native .screen video { display: none; }
+html.native body.np-playing::before { opacity: 0; }
+html.native body.np-playing[data-mode="mini"]::before { opacity: 1; right: auto; bottom: auto; left: var(--vx); top: var(--vy); width: var(--vw); height: var(--vh); background: transparent; border-radius: var(--r-sheet); box-shadow: 0 0 0 200vmax var(--bg); }
+html.native body { background: transparent; }
+html.native body::before { content: ''; position: fixed; inset: 0; z-index: -1; transition: opacity var(--t-panel); background: var(--wall); background-color: var(--bg); }
+.nav-ind::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 1px; background: var(--c-ivory); box-shadow: none; border-radius: 0; width: auto; margin: 0; }
+.seek .seek-fill::after { width: 14px; margin-top: -7px; background: var(--c-surface2); box-shadow: none; }
+.g-now::before { background: var(--live); box-shadow: none; }
+body.tv .face:focus .face-img { transform: scale(1.06); }
+body.tv .name-link:focus { border-color: var(--c-ivory); border-bottom-width: 2px; }
+.m-rows .track-wrap::before { left: 0; right: 0; top: calc(26px + var(--pw) * 1.5); height: 12px; background: linear-gradient(180deg, var(--c-surface2) 0, var(--c-surface2) 3px, var(--c-surface) 4px, var(--c-bg) 11px, var(--c-surface2) 12px); box-shadow: 0 18px 22px -10px rgba(0, 0, 0, 0.16), 0 40px 60px -26px rgba(0, 0, 0, 0.18); }
+.shelf-index button:focus-visible { outline-offset: 6px; }
+.pf::before { content: ''; position: absolute; z-index: 0; left: -17px; right: -17px; top: var(--pc); height: 11px; pointer-events: none; background: linear-gradient(180deg, var(--c-surface2) 0, var(--c-surface2) 3px, var(--c-surface) 4px, var(--c-bg) 10px, var(--c-surface2) 11px); box-shadow: 0 16px 20px -10px rgba(0, 0, 0, 0.16), 0 34px 50px -24px rgba(0, 0, 0, 0.16); }
+.pf:first-child::before { left: -60px; }
+.pf:last-child::before { right: -60px; }
+body.tv .pf:focus .pav { outline-offset: 5px; }
+@media (max-width: 640px) {
+  .pf::before { left: -9px; right: -9px; }
+}
+body.tv .sf-arrow { display: none; }
+body.tv .pf:focus .pav { transform: scale(1.07); }
+.live-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c-ivory); }
+.m-sub .shelf-index button { white-space: normal; overflow-wrap: anywhere; display: block; padding: 9px 12px; border-radius: var(--r-tile); text-align: left; font-size: var(--fs-body); line-height: 1.25; color: rgba(var(--c-ivory-rgb), 0.8); }
+.m-sub .shelf-index button:hover, .m-sub .shelf-index button:focus-visible { background: rgba(var(--c-ivory-rgb), 0.12); color: var(--c-ivory); outline: none; }
+.m-sub .shelf-index button.on { color: var(--c-ivory); font-weight: var(--w-bold); }
+body.tv .m-sub .shelf-index button:focus { background: var(--c-ivory); color: var(--accent-ink); outline: none; }
+body.in-detail .topbar, body.in-person .topbar { background: linear-gradient(rgba(var(--c-bg-rgb), 0.85), rgba(var(--c-bg-rgb), 0)); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+:is(body.in-detail, body.in-person) .topbar .mark .b { fill: var(--c-ivory); opacity: 0.55; }
+:is(body.in-detail, body.in-person) .topbar .nav button { color: rgba(var(--c-ivory-rgb), 0.72); }
+:is(body.in-detail, body.in-person) .topbar .nav button:hover, :is(body.in-detail, body.in-person) .topbar .nav button.on { color: var(--c-ivory); }
+:is(body.in-detail, body.in-person) .topbar .search-btn { background: rgba(var(--c-ivory-rgb), 0.14); border-color: rgba(var(--c-ivory-rgb), 0.2); color: rgba(var(--c-ivory-rgb), 0.85); }
+:is(body.in-detail, body.in-person) .topbar .search-btn .kbd { color: rgba(var(--c-ivory-rgb), 0.6); border-color: rgba(var(--c-ivory-rgb), 0.25); background: none; }
+:is(body.in-detail, body.in-person) .topbar .avatar { background: var(--c-ivory); color: var(--c-accent-ink); }
+.u-art::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.18) 46%, rgba(0, 0, 0, 0) 70%); }
+body.tv .utile:focus .u-art { transform: scale(1.07); }
+body.tv .utile:focus .u-play { opacity: 1; transform: none; }
+.poster::after, .u-art::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity var(--t-panel) var(--ease); background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(var(--c-ivory-rgb), 0.32) 0%, rgba(var(--c-ivory-rgb), 0.08) 35%, rgba(var(--c-ivory-rgb), 0) 60%); mix-blend-mode: soft-light; }
+body.tv .ptile:focus .poster { transform: scale(1.08); }
+.seg button { border-radius: var(--r-tile) !important; height: 30px; padding: 0 16px; font-size: var(--fs-body); font-weight: var(--w-medium); color: var(--muted); transition: background var(--t-focus), color var(--t-focus), box-shadow var(--t-focus); }
+.seg button:hover { color: var(--c-ivory); }
+.seg button.on { background: var(--c-surface2); color: var(--c-ivory); font-weight: var(--w-bold); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04); }
+.seg button:focus-visible { outline: 2px solid var(--c-ivory); outline-offset: 2px; }
+body.tv .seg button:focus { outline: none; box-shadow: var(--focus); }
+.watch-ui::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0) 36%, rgba(0, 0, 0, 0.72) 60%, rgba(0, 0, 0, 0.94) 100%), rgba(0, 0, 0, 0.14); }
+.watch-ui .seek::before { top: 8px; height: 6px; border-radius: var(--r-tile); background: rgba(var(--c-ivory-rgb), 0.24); }
+.watch-ui .seek:hover::after { bottom: 26px; padding: 5px 9px; border-radius: var(--r-tile); font: var(--w-bold) var(--fs-body)/1 var(--font); font-variant-numeric: tabular-nums; color: var(--accent-ink); background: var(--c-ivory); }
+body.tv:not(.tv-controls) .watch-ui .w-top, body.tv:not(.tv-controls) .w-transport { opacity: 0; pointer-events: none; }
+body.tv .watch-ui .w-tools .vol, body.tv .watch-ui [data-act="pip"], body.tv .watch-ui [data-act="fullscreen"] { display: none; }
+body.tv .watch-ui .wbtn:focus, body.tv .w-pill:focus { outline: none; background: var(--c-ivory); color: var(--accent-ink); transform: scale(var(--focus-scale)); box-shadow: 0 14px 44px -6px rgba(var(--c-accent-rgb), 0.55); }
+body.tv .w-tools .wbtn:focus { transform: scale(1.1); }
+body.tv .watch-ui .stile:focus { outline: none; opacity: 1; }
+body.tv .watch-ui .stile:focus .card { transform: scale(1.08); }
+body.tv .watch-ui .wbtn:focus-visible, body.tv .w-pill:focus-visible { outline: none; }
+.screen[data-mode] .ambient img.amb-bd { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; transform: none; filter: none; opacity: 0.42; }
+.screen[data-state="playing"] .ambient img.amb-bd { opacity: 0; }
+body.tv-controls .watch-ui .stile.focus:not(:focus) { opacity: 0.6; }
+body.tv-controls .watch-ui .stile.focus.on:not(:focus) { opacity: 1; }
+body.tv-controls .watch-ui .stile.focus:not(:focus) .card { transform: none; box-shadow: inset 0 0 0 0.5px rgba(var(--c-ivory-rgb), 0.16); }
+body.tv-controls .watch-ui .stile.focus.on:not(:focus) .card { box-shadow: inset 0 0 0 0.5px rgba(var(--c-ivory-rgb), 0.16), 0 0 0 2px rgba(var(--c-ivory-rgb), 0.55); }
+.topbar .nav-ind::after { display: none; }
+.topbar .nav button:focus-visible { box-shadow: inset 0 0 0 2px currentColor; }
+:is(.topbar.on-dark, body.in-detail .topbar, body.in-person .topbar) .nav { backdrop-filter: blur(24px) saturate(180%); color: rgba(var(--c-ivory-rgb), 0.86); }
+:is(.topbar.on-dark, body.in-detail .topbar, body.in-person .topbar) .search-btn { backdrop-filter: blur(24px) saturate(180%); }
+:is(.topbar.on-dark, body.in-detail .topbar, body.in-person .topbar) .nav-ind { background: var(--c-ivory); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25); }
+body.tv .topbar .nav button:focus { outline: none; }
+body.tv .chip:focus { background: var(--c-surface2); color: var(--c-ivory); transform: scale(1.06); }
+.tile .cap small.now { display: flex; gap: 8px; margin-top: 3px; font: var(--w-regular) var(--fs-body)/1.3 var(--font); color: rgba(var(--c-ivory-rgb), 0.6); }
+.guide-page .g-now::before { display: none; }
+.g-bar i { display: block; height: 100%; border-radius: inherit; background: var(--c-ivory); }
+body.tv .guide-page .g-prog:focus { outline: none; opacity: 1; z-index: 1; background: var(--c-ivory); box-shadow: none; }
+body.tv .guide-page .g-prog:focus .g-txt b { color: var(--c-accent-ink); }
+body.tv .guide-page .g-prog:focus .g-txt small { color: rgba(0, 0, 0, 0.66); }
+body.tv .guide-page .g-prog:focus .g-bar { background: rgba(0, 0, 0, 0.18); }
+body.tv .guide-page .g-ch:focus { outline: none; }
+body.tv .guide-page .g-row { height: 96px; }
+body.tv .guide-page .g-txt b { font-size: var(--fs-caption); }
+body.tv .g-preview { height: 150px; }
+body.tv .menu .menu-item:focus { background: var(--c-ivory); color: var(--c-accent-ink); }
+body.tv .menu .menu-item:focus .i, body.tv .menu .menu-item:focus .menu-me b, body.tv .menu .menu-item:focus .menu-check .i { color: var(--c-accent-ink); }
+body.tv .menu .menu-item:focus .menu-me small { color: rgba(0, 0, 0, 0.62); }
+.set-card > * + *::before { content: ''; position: absolute; top: 0; left: 16px; right: 0; height: 1px; background: rgba(var(--c-ivory-rgb), 0.08); }
+.set-status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--c-ok); }
+.set-status.off::before { background: rgba(var(--c-ivory-rgb), 0.22); }
+.set-status.bad::before { background: var(--c-live); }
+.modal.settings .seg button:focus-visible { box-shadow: 0 0 0 2px var(--c-ivory); }
+body.tv .modal.settings .set-row.act:focus, body.tv .modal.settings .gitem:focus { background: var(--c-ivory); color: var(--c-accent-ink); box-shadow: none; border-radius: var(--r-tile); }
+body.tv .modal.settings .set-row.act:focus .set-text b, body.tv .modal.settings .set-row.act:focus .set-text small, body.tv .modal.settings .set-row.act:focus > .i, body.tv .modal.settings .gitem:focus small { color: var(--c-ivory); }
+body.tv .modal.settings .set-link:focus { background: var(--c-ivory); color: var(--c-accent-ink); }
+body.tv .modal.connect .seg [data-tab="file"], body.tv .modal.connect .cn-name, body.tv .modal.connect .note, body.tv .modal.connect .modal-head + div[style] { display: none; }
+body.tv .modal.connect .modal-head { padding-top: 22px; }
+body.tv .modal.connect .modal-hero { margin-bottom: 14px; }
+body.tv .modal.connect .modal-head + div[style] + .seg { margin-top: 14px; }
+body.tv .modal.connect .modal-foot { padding-top: 6px; }
+.rail-find input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--c-ivory); font: var(--w-regular) var(--fs-body) var(--font); }
+.mt-ch img { width: 22px; height: 16px; object-fit: contain; flex: none; }
+.mt-bar b { display: block; height: 100%; background: var(--accent); }
+.tchip button { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: rgba(var(--c-ivory-rgb), 0.45); }
+.tchip button:hover { background: rgba(var(--c-ivory-rgb), 0.07); color: var(--c-ivory); }
+.tchip button .i { width: 13px; height: 13px; }
+body.tv .rail-item:focus, body.tv .rg-head:focus { outline: none; background: var(--c-ivory) !important; color: var(--accent-ink) !important; }
+.crest img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18)); }
+.crest i { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; font: var(--w-bold) calc(var(--s) * 0.34)/1 var(--font); font-style: normal; letter-spacing: 0.02em; color: var(--c-ivory); background: radial-gradient(circle at 30% 25%, hsl(var(--h) 60% 52%), hsl(var(--h) 55% 32%)); box-shadow: inset 0 0 0 1.5px rgba(var(--c-ivory-rgb), 0.22); }
+.mt-side b { max-width: 100%; font: var(--w-bold) var(--fs-body)/1.2 var(--font); letter-spacing: -0.015em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sp-stage::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(var(--c-ivory-rgb), 0.025) 0 90px, transparent 90px 180px); mask: linear-gradient(90deg, transparent 30%, #000 60%); }
+.sp-ch img { height: 22px; width: auto; max-width: 64px; object-fit: contain; }
+.sp-prog i { display: block; height: 100%; background: var(--accent); }
+.modal-root input { color: var(--c-ivory); }
+body.tv .modal-root .set-search:focus { box-shadow: 0 0 0 3px var(--c-ivory); }
+.modal-root .seg button { flex: none !important; height: 42px; padding: 0 2px; border-radius: 0; background: none !important; box-shadow: none !important; color: var(--c-muted) !important; font-size: var(--fs-label); font-weight: var(--w-bold); position: relative; }
+.modal-root .cz-tabs button { height: 42px; padding: 0 2px; border-radius: 0; background: none !important; box-shadow: none !important; color: var(--c-muted) !important; font-size: var(--fs-label); font-weight: var(--w-bold); position: relative; }
+.modal-root .cz-mode button { flex: none !important; height: 42px; padding: 0 2px; border-radius: 0; background: none !important; box-shadow: none !important; color: var(--c-muted) !important; font-size: var(--fs-label); font-weight: var(--w-bold); position: relative; }
+.modal-root .cz-tabs button { flex: none !important; }
+.modal-root .set-card > * + *::before { background: rgba(var(--c-ivory-rgb), 0.08); }
+.modal-root .tchip button { color: var(--c-muted); }
+.modal-root .tchip button:hover { background: rgba(var(--c-ivory-rgb), 0.12); color: var(--c-ivory); }
+body.tv .modal-root .modal.settings .set-row.act:focus, body.tv .modal-root .modal.settings .gitem:focus, body.tv .modal-root .cz-c:focus { background: var(--c-ivory); color: var(--accent-ink); box-shadow: none; border-radius: var(--r-tile); }
+body.tv .modal-root .modal.settings .set-row.act:focus .set-text b, body.tv .modal-root .modal.settings .set-row.act:focus .set-text small, body.tv .modal-root .modal.settings .gitem:focus small, body.tv .modal-root .cz-c:focus small { color: var(--accent-ink); }
+body.tv .modal-root .seg button:focus { color: var(--c-ivory) !important; outline: 3px solid var(--c-ivory); outline-offset: 2px; background: rgba(var(--c-ivory-rgb), 0.12) !important; }
+.cz-c b { flex: 1; min-width: 0; font: var(--w-bold) var(--fs-body)/1.15 var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-rows .track-wrap::before { content: ''; position: absolute; z-index: 0; pointer-events: none; display: none; }
+.ts-row > span:not(.crest):not(.ts-plus) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ts-row b { font: var(--w-bold) var(--fs-body)/1.2 var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.tv .tcard:focus { background: var(--c-ivory); color: var(--accent-ink); transform: scale(1.03); }
+body.tv .tcard:focus small { color: var(--c-surface3); }
+.tcard b { max-width: 100%; font: var(--w-bold) var(--fs-body)/1.2 var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pal-input input { letter-spacing: -0.01em; font-size: var(--fs-row); font-weight: var(--w-medium); }
+:is(.topbar.on-dark, body.in-detail .topbar, body.in-person .topbar) .nav { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; gap: 4px; }
+.topbar .nav button, :is(.topbar.on-dark, body.in-detail .topbar, body.in-person .topbar) .nav button { height: 34px; padding: 0 12px; border-radius: var(--r-tile); font: var(--w-regular) var(--fs-body)/34px var(--font); letter-spacing: 0; color: var(--c-text2); transition: color var(--t-focus); }
+.topbar .nav button:hover, :is(.topbar.on-dark, body.in-detail .topbar, body.in-person .topbar) .nav button:hover { color: var(--c-muted); }
+.topbar .nav button.on, :is(.topbar.on-dark, body.in-detail .topbar, body.in-person .topbar) .nav button.on { color: var(--c-ivory); font-weight: var(--w-bold); }
+:is(.topbar.on-dark, body.in-detail .topbar, body.in-person .topbar) .search-btn { height: 38px; padding: 0 12px; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--c-ivory); border-radius: var(--r-tile); }
+:is(.topbar.on-dark, body.in-detail .topbar, body.in-person .topbar) .search-btn:hover { background: rgba(var(--c-ivory-rgb), 0.1); color: var(--c-ivory); }
+body.tv .topbar .nav button:focus, body.tv :is(.topbar.on-dark, body.in-detail .topbar, body.in-person .topbar) .nav button:focus { background: var(--c-ivory); color: var(--accent-ink); transform: none; }
+body.tv .topbar .search-btn:focus { background: var(--c-ivory); color: var(--accent-ink); transform: none; }
+body.tv .topbar .avatar:focus { background: var(--c-ivory); color: var(--accent-ink); transform: none; }
+.m-hero.sf-hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 26%; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(var(--c-bg-rgb), 0), var(--c-bg)); }
+body.tv .mt:focus { background: var(--c-surface2); transform: scale(1.04); }
+.seg:not(.cz-tabs):not(.cz-mode) button { background: none !important; box-shadow: none !important; color: var(--c-muted) !important; font-weight: var(--w-bold); padding: 0 2px; position: relative; flex: none; }
+.seg:not(.cz-tabs):not(.cz-mode) button.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--c-accent); }
+/* An underline tab under the remote takes the ivory fill of focus, as the bar's own tabs do. The rule above clears every shadow, which left these tabs with no mark at all. */
+body.tv .page .seg:not(.cz-tabs):not(.cz-mode) button:focus { background: var(--c-ivory) !important; color: var(--accent-ink) !important; box-shadow: 0 0 0 7px var(--c-ivory) !important; border-radius: 3px !important; outline: none; }
+body.tv .page .seg:not(.cz-tabs):not(.cz-mode) button:focus::after { display: none; }
+.we-still img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--t-panel); }
+.we-text b { display: block; font-size: var(--fs-body); font-weight: var(--w-bold); letter-spacing: -0.02em; line-height: 1.3; }
+body.tv .we-ep:focus { background: var(--c-ivory); color: var(--accent-ink); box-shadow: none; }
+body.tv .we-season:focus { box-shadow: 0 0 0 2px var(--c-ivory); }
+body.tv .row-head { gap: 10px; }
+body.tv .row-head .see { opacity: 1; transform: none; height: 36px; padding: 0 14px; border-radius: var(--r-tile); background: rgba(var(--c-ivory-rgb), 0.08); color: var(--c-text2); font-size: var(--fs-caption); font-weight: var(--w-medium); }
+body.tv .row-head .see { margin-left: auto; }
+body.tv .row-head .hide-row { opacity: 1; transform: none; height: 36px; padding: 0 14px; border-radius: var(--r-tile); background: rgba(var(--c-ivory-rgb), 0.08); color: var(--c-text2); font-size: var(--fs-caption); font-weight: var(--w-medium); margin-left: 0; }
+body.tv .row-head .see:focus { background: var(--c-ivory); color: var(--accent-ink); }
+body.tv .st-error [data-act="copy-url"] { display: none; }
+body.d-scrolled.in-detail .topbar, body.d-scrolled.in-person .topbar { background: var(--c-bg); }
+body.d-scrolled .detail .d-close, body.d-scrolled .person-view .d-close { opacity: 0; pointer-events: none; }
+body.tv .tile:focus .card { transform: scale(1.05); box-shadow: var(--focus); outline: none; }
+body.tv .ptile:focus .poster, body.tv .watch-ui .stile:focus .card { box-shadow: var(--focus); outline: none; }
+body.tv .utile:focus .u-art { outline-offset: 4px; box-shadow: var(--focus); outline: none; }
+body.tv .guide-page .g-ch:focus .card { transform: scale(1.06); box-shadow: var(--focus); outline: none; }
+body.tv .mt:focus, body.tv .btn:focus, body.tv .sf-hero .sf-actions .btn:focus, body.tv .topbar .avatar:focus, body.tv .topbar .search-btn:focus, body.tv .chip:focus, body.tv .row-head .see:focus { box-shadow: var(--focus); outline: none; }
+body.tv .row-head .hide-row:focus { background: var(--c-ivory); color: var(--accent-ink); box-shadow: var(--focus); outline: none; }
+body.tv .pf:focus .pav, body.tv .face:focus .face-img, body.tv .detail .face:focus .face-img { box-shadow: var(--focus); outline: none; }
+.sfq.on .sfq-bar b, .guide-page .g-bar i { background: var(--accent); }
+body.tv .guide-page .g-prog:focus .g-bar i { background: var(--accent-ink); }
+.modal-root .seg button.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; background: var(--accent); }
+body.tv .btn:focus, body.tv .sf-hero .sf-actions .btn:focus { transform: scale(1.04); }
+.screen.subs-open .watch-ui::before { opacity: 0; }
+/* A stream that failed or is still loading shows its message on the plain ground. The shade is for a picture; over the message it greyed the words and the Retry button. */
+.screen[data-mode="watch"][data-state="error"] .watch-ui::before, .screen[data-mode="watch"][data-state="loading"] .watch-ui::before { opacity: 0; }
+.ws-text b { font-size: var(--fs-label); font-weight: var(--w-medium); line-height: 1.25; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+body.tv .ws-row:focus { outline: none; background: var(--text); color: var(--accent-ink); }
+.ws-row:focus-visible .ws-text small, body.tv .ws-row:focus .ws-text small, body.tv .ws-row:focus .ws-end, body.tv .ws-row:focus .ws-check { color: var(--accent-ink); }
+body.tv .ws-btn:focus { outline: none; box-shadow: var(--focus); }
+body.tv .w-subs .wbtn:focus { box-shadow: var(--focus); }
+/* The TV type scale is larger than the boxes a few labels were drawn for: names get a second line, as on Apple TV. */
+body.tv .rail-item > span:not(.flag), body.tv .rg-head > span:not(.flag) { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+body.tv .ptile .cap b, body.tv .utile .cap b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; line-height: 1.25; }
+/* The year and rating sit right under the name; the caption as a whole keeps one height, so a row of posters stays level. */
+body.tv .ptile .cap, body.tv .utile .cap { min-height: 80px; }
+body.tv .cz-cgrid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+/* One focus language on a TV. A lit row is ivory with dark type all the way through: counts, icons and second lines included. */
+body.tv .rail-item:focus small, body.tv .rg-head:focus small, body.tv .rail-item:focus > .i, body.tv .rg-head:focus > .i { color: var(--accent-ink) !important; }
+body.tv .we-ep:focus .we-text small, body.tv .we-ep:focus .we-text p { color: rgba(var(--c-bg-rgb), 0.72); }
+body.tv .pal-item.sel { background: var(--c-ivory); color: var(--accent-ink); }
+body.tv .pal-item.sel .pi-label, body.tv .pal-item.sel .pi-sub, body.tv .pal-item.sel .i { color: var(--accent-ink); }
+body.tv .modal-root .cz-c:focus small { color: var(--accent-ink); }
+/* The billboard always says what the title is about, in one line. */
+body.tv .sf-plot { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; max-width: 72ch; }
+/* The TV safe area: nothing sits closer than 64px to the sides of a 1280px screen. */
+body.tv { --gutter: 64px; --bb-h: 46vh; }
+/* The billboard: the top of Home, Films and Series describes the tile that has focus. Its box is in index.html; only a TV shows it. */
+.m-hero.sf-hero.bb { display: none; }
+body.tv .m-hero.sf-hero.bb { display: block; position: fixed; z-index: 12; left: 0; right: 0; top: 0; height: var(--bb-h); min-height: 0; margin: 0; padding: 0; overflow: hidden; background: var(--c-bg); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--t-panel) var(--ease), visibility 0s var(--t-panel); }
+body.tv.bb-on .m-hero.sf-hero.bb { opacity: 1; visibility: visible; transition: opacity var(--t-panel) var(--ease); }
+.bb-in { position: absolute; inset: 0; background: var(--c-bg); animation: bbIn var(--t-page) var(--ease) both; }
+@keyframes bbIn { from { opacity: 0; } }
+/* The picture keeps its own shape (16:9, as tall as the billboard) at the right; the words sit on the dark at the left. */
+body.tv .bb .sf-media { left: auto; width: calc(var(--bb-h) * 16 / 9); }
+body.tv .bb .sf-bd { object-position: 50% 50%; transition-duration: var(--t-page); }
+body.tv .bb .sf-bd.ok { animation: none; }
+body.tv .bb .sf-bd.fallback, body.tv .bb .sp-stage { left: calc(100% - 100vw); width: 100vw; }
+body.tv .bb .sf-shade { background: linear-gradient(90deg, var(--c-bg) 0, var(--c-bg) calc(100vw - var(--bb-h) * 16 / 9), rgba(var(--c-bg-rgb), 0.72) 62%, rgba(var(--c-bg-rgb), 0) 84%), linear-gradient(0deg, var(--c-bg) 0, rgba(var(--c-bg-rgb), 0) 36%); }
+body.tv .bb .sf-shade.sp-shade { background: linear-gradient(90deg, rgba(var(--c-bg-rgb), 0.9) 0%, rgba(var(--c-bg-rgb), 0.4) 44%, rgba(var(--c-bg-rgb), 0) 68%), linear-gradient(0deg, var(--c-bg) 0, rgba(var(--c-bg-rgb), 0) 36%); }
+body.tv .bb.m-hero.sf-hero::after { display: none; }
+body.tv .bb .sf-body { bottom: 22px; width: min(640px, 50vw); animation: none; }
+body.tv .bb .bb-kind { margin-bottom: 12px; font: var(--w-bold) var(--fs-caption)/1 var(--font); color: var(--c-text2); }
+body.tv .bb .sf-kicker { margin-bottom: 12px; }
+body.tv .bb .sf-title { font-size: var(--fs-display); line-height: 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding-bottom: 0.08em; }
+body.tv .bb .sf-title.long { font-size: var(--fs-page); line-height: 1.12; letter-spacing: -0.02em; }
+body.tv .bb .sf-title.has-logo { display: block; overflow: visible; }
+body.tv .bb .sf-title.has-logo img { max-width: 420px; max-height: 112px; }
+body.tv .bb .sf-meta { margin-top: 14px; }
+body.tv .bb .sf-plot { margin-top: 10px; max-width: 60ch; max-height: none; -webkit-line-clamp: 2; color: var(--c-text2); }
+body.tv .bb .sp-prog { margin: 12px 0 0; }
+body.tv .bb .sp-title { font-size: var(--fs-display); }
+body.tv .bb .sp-art { animation: none; }
+/* A channel's logo on its plate, at the right. */
+.bb-logo { position: absolute; z-index: 1; right: var(--gutter); top: 50%; width: 300px; transform: translateY(-50%); }
+.bb-logo .card { width: 100%; aspect-ratio: 16 / 9; }
+/* Rows under the billboard: the last one can still rise to sit below it, and the bar steps aside while focus is down the page. */
+body.tv .sf-hero ~ .rows { padding-bottom: 46vh; }
+/* The bar's labels start 36px down, inside the TV safe area. */
+body.tv .topbar { top: 12px; transition: opacity var(--t-panel) var(--ease), transform var(--t-panel) var(--ease); }
+/* The bar sits 12px down (the safe area). Its shade carries on up to the screen's edge, so no bright strip of the hero shows above it. */
+body.tv .topbar::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px; background: rgba(0, 0, 0, 0.75); pointer-events: none; }
+body.tv .topbar.solid::before { background: var(--c-bg); }
+body.tv.bb-on .topbar, body.tv.bar-off .topbar { opacity: 0; transform: translateY(-100%); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .bb-in { animation: none; }
+  body.tv .m-hero.sf-hero.bb, body.tv.bb-on .m-hero.sf-hero.bb, body.tv .topbar { transition: none; }
+}
+/* Search on a TV is a screen of its own: the field across the top, then a row of tiles for each kind of result. */
+body.tv .modal-root .backdrop { background: var(--c-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.tv .palette { left: 0; top: 0; transform: none; width: 100vw; height: 100vh; display: flex; flex-direction: column; padding-top: 36px; border-radius: 0; background: var(--c-bg) !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; animation: fade var(--t-panel) var(--ease); }
+body.tv .pal-input { flex: none; height: 64px; margin: 0 var(--gutter) 6px; padding: 0 20px; border: 0; border-radius: var(--r-tile); background: var(--c-surface2); color: var(--c-muted); box-shadow: inset 0 0 0 2px rgba(var(--c-ivory-rgb), 0.5); }
+body.tv .pal-input input { font-size: var(--fs-row); }
+body.tv .pal-results { flex: 1; min-height: 0; max-height: none; padding: 0 0 36px; }
+body.tv .pal-sec { padding-top: 18px; }
+body.tv .pal-section { padding: 0 var(--gutter) 2px; font: var(--w-bold) var(--fs-row)/1.2 var(--font); color: var(--c-text2); }
+body.tv .pal-row { display: flex; gap: 22px; overflow-x: auto; padding: 14px var(--gutter) 12px; scrollbar-width: none; scroll-behavior: smooth; }
+body.tv .pal-row::-webkit-scrollbar { display: none; }
+body.tv .pal-item { flex: none; flex-direction: column; align-items: stretch; gap: 8px; width: 208px; height: auto; padding: 0; border-radius: 0; background: none; color: var(--c-text2); }
+body.tv .pal-item.media { width: 150px; padding: 0; }
+body.tv .pal-item:hover { background: none; }
+body.tv .pal-item .pi-enter, body.tv .pal-item .pi-star { display: none; }
+body.tv .pal-item .card, body.tv .pal-item .pi-crests, body.tv .pal-item .pi-ico { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--r-tile); transition: transform var(--t-focus) var(--ease), box-shadow var(--t-focus) var(--ease); }
+body.tv .pal-item .pi-crests, body.tv .pal-item .pi-ico { display: flex; align-items: center; justify-content: center; gap: 22px; background: var(--c-surface2); color: var(--c-text2); }
+body.tv .pal-item .pi-crests .crest { --s: 56px; }
+body.tv .pal-item .pi-ico .i { width: 34px; height: 34px; }
+body.tv .pal-item .pthumb { width: 100%; height: auto; border-radius: var(--r-tile); transition: transform var(--t-focus) var(--ease), box-shadow var(--t-focus) var(--ease); }
+/* A result with no poster (or one that fails) carries its title on the block, as posters in rows do. */
+body.tv .pal-row .pthumb { position: relative; }
+body.tv .pal-row .pthumb .p-word { display: -webkit-box; left: 14px; right: 14px; bottom: 16px; color: rgba(var(--c-ivory-rgb), 0.94); }
+body.tv .pal-row .pthumb img ~ .p-word { visibility: hidden; }
+/* A network's logo in About at a size that reads from the sofa. */
+body.tv .dfacts .pf-logo { height: 34px; max-width: 200px; max-height: 40px; }
+body.tv .pal-item .pi-label { flex: none; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font: var(--w-medium) var(--fs-body)/1.25 var(--font); color: var(--c-ivory); }
+body.tv .pal-item .pi-label i { font-style: normal; color: var(--c-muted); }
+body.tv .pal-item .pi-sub { flex: none; width: 100%; max-width: none; margin: 0; font-size: var(--fs-caption); color: var(--c-muted); text-overflow: ellipsis; text-align: left; }
+body.tv .pal-input input:focus { outline: none; }
+body.tv .pal-item mark { color: var(--c-accent); }
+/* The lit tile: the same lift, ivory edge and amber glow as everywhere else. */
+body.tv .pal-item.sel { background: none; color: var(--c-text2); }
+body.tv .pal-item.sel .pi-label, body.tv .pal-item.sel .pi-sub { color: inherit; }
+body.tv .pal-item.sel .pi-label { color: var(--c-ivory); }
+body.tv .pal-item.sel .card, body.tv .pal-item.sel .pi-crests, body.tv .pal-item.sel .pi-ico, body.tv .pal-item.sel .pthumb { transform: scale(1.05); box-shadow: var(--focus); }
+body.tv .pal-empty { padding: 80px var(--gutter); font-size: var(--fs-label); }
+/* The large sheets (Settings, Customize, Choose a cover, Add a source) are pages on a TV: the whole screen, one column. Small prompts stay small. */
+body.tv .modal-root .modal:is(.settings, .wide, .connect) { left: 0; top: 0; transform: none; width: 100vw; height: 100vh; max-height: none; padding: 36px max(var(--gutter), calc(50vw - 460px)) 36px; border: 0 !important; border-radius: 0; background: var(--c-bg) !important; box-shadow: none !important; -webkit-backdrop-filter: none; backdrop-filter: none; animation: fade var(--t-panel) var(--ease); }
+body.tv .modal-root .modal:is(.settings, .wide, .connect) .modal-close { display: none; }
+body.tv .modal-root .modal:is(.narrow, :not(.settings):not(.wide):not(.connect)) { background: var(--c-surface) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* A Continue watching card is lit on its picture only. */
+body.tv .utile:focus { outline: none; }
+/* Browse is a full page on a TV: groups down the screen, four names across. */
+body.tv .m-sub .shelf-index { position: fixed; inset: 0; z-index: 30; width: auto; max-width: none; max-height: none; padding: 92px var(--gutter) 48px; border-radius: 0; background: var(--c-bg); box-shadow: none; }
+body.tv .hub-g + .hub-g { margin-top: 26px; }
+body.tv .hub-g h3 { font-size: var(--fs-label); color: var(--c-text2); margin-bottom: 8px; }
+body.tv .hub-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 10px; }
+body.tv .m-sub .shelf-index .hub-list button:focus small { color: var(--accent-ink); }
+body.tv .view.shelf-open #mResults { padding-top: 96px; }
+body.tv .shelf-head [data-act="shelf-back"] { display: none; }
+/* Live TV on a TV: the rail, a list of channels (one a line, ten to a screen), and the focused channel described at the right. */
+body.tv .lt-page .lt-layout { grid-template-columns: 268px minmax(0, 1fr) 372px; gap: 28px; }
+body.tv .vgrid.as-list .tile { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 16px; height: 58px; padding: 0 14px 0 4px; border-radius: var(--r-tile); text-align: left; }
+body.tv .vgrid.as-list .tile .card { width: 92px; height: 52px; aspect-ratio: auto; box-shadow: none; }
+body.tv .vgrid.as-list .tile .cap { min-width: 0; padding: 0; }
+body.tv .vgrid.as-list .tile .cap b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: var(--w-bold) var(--fs-body)/1.25 var(--font); }
+body.tv .vgrid.as-list .tile .cap small.now { margin-top: 1px; font-size: var(--fs-caption); line-height: 1.25; color: var(--c-muted); }
+body.tv .vgrid.as-list .tile .cap small.now span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.tv .vgrid.as-list .tile .cap small.now em { flex: none; font-style: normal; }
+body.tv .vgrid.as-list .tile .fav-dot, body.tv .vgrid.as-list .tile .badge, body.tv .vgrid.as-list .tile .live-eq { display: none; }
+/* A lit row: ivory with dark type all the way through; its logo stays as it is. */
+body.tv .vgrid.as-list .tile:focus { background: var(--c-ivory); color: var(--accent-ink); }
+body.tv .vgrid.as-list .tile:focus .card { transform: none; box-shadow: none; }
+body.tv .vgrid.as-list .tile:focus .cap b, body.tv .vgrid.as-list .tile:focus .cap small.now, body.tv .vgrid.as-list .tile:focus .cap small.now em, body.tv .vgrid.as-list .tile:focus .cap small.now span { color: var(--accent-ink); }
+body.tv .vgrid.as-list .tile.on .cap b { color: var(--c-accent); }
+body.tv .vgrid.as-list .tile.on:focus .cap b { color: var(--accent-ink); }
+body.tv .lt-pv { display: block; position: sticky; top: 92px; min-width: 0; }
+.ltp-art .card { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r-tile); }
+.ltp-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 18px; font: var(--w-medium) var(--fs-caption)/1.2 var(--font); color: var(--c-text2); }
+.ltp-title { margin: 10px 0 0; font: var(--w-bold) var(--fs-row)/1.15 var(--font); letter-spacing: -0.01em; color: var(--c-ivory); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lt-pv .sp-prog { width: 100%; margin: 14px 0 0; }
+.ltp-desc { margin: 14px 0 0; font-size: var(--fs-caption); line-height: 1.45; color: var(--c-text2); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.ltp-next { margin: 14px 0 0; font-size: var(--fs-caption); color: var(--c-muted); }
+/* A title's page on a TV: the bar and the round Back button step aside (the remote's Back does it), and focus is light. */
+body.tv.in-detail .topbar { opacity: 0; pointer-events: none; }
+body.tv .detail .d-close { display: none; }
+body.tv .detail .dh { min-height: 74vh; padding-top: 72px; }
+body.tv .ecard:focus { outline: none; }
+body.tv .ecard:focus .ecard-still { transform: scale(1.05); box-shadow: var(--focus); }
+body.tv .detail .chip:focus { background: var(--c-ivory); color: var(--accent-ink); }
+body.tv .dfacts .name-link:focus { border-color: var(--c-ivory); }
+
+
+/* The player on a TV. The scrubber is a stop for the remote: it thickens, shows its knob and says the time above it. */
+body.tv .watch-ui .seek:focus { outline: none; }
+body.tv .watch-ui .seek:focus::before, body.tv .watch-ui .seek:focus .seek-buf, body.tv .watch-ui .seek:focus .seek-fill { top: 6px; height: 10px; border-radius: var(--r-tile); }
+body.tv .watch-ui .seek:focus .seek-fill::after { display: block; transform: scale(1); width: 22px; height: 22px; margin-top: -11px; right: -11px; background: var(--c-ivory); box-shadow: 0 0 0 4px rgba(var(--c-accent-rgb), 0.35), 0 6px 22px rgba(var(--c-accent-rgb), 0.55); }
+body.tv .watch-ui .seek:focus::after { content: attr(data-tip); position: absolute; left: var(--hover); bottom: 32px; transform: translateX(-50%); padding: 6px 10px; border-radius: var(--r-tile); font: var(--w-bold) var(--fs-label)/1 var(--font); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--accent-ink); background: var(--c-ivory); }
+/* Each button says what it is while it has focus. */
+body.tv .watch-ui .wbtn { position: relative; overflow: visible; }
+body.tv .watch-ui .wbtn:focus::after { content: attr(aria-label); position: absolute; left: 50%; top: calc(100% + 12px); transform: translateX(-50%); padding: 5px 10px; border-radius: var(--r-tile); background: rgba(var(--c-bg-rgb), 0.86); color: var(--c-ivory); font: var(--w-medium) var(--fs-caption)/1 var(--font); white-space: nowrap; pointer-events: none; }
+body.tv .watch-ui .w-tools .wbtn:focus::after { left: auto; right: 0; transform: none; }
+body.tv .watch-ui .w-top .wbtn[data-act="back"]:focus::after { left: 0; transform: none; }
+body.tv .watch-ui .w-tools .wbtn, body.tv .watch-ui .w-top .wbtn[data-act="back"] { width: 52px; height: 52px; }
+/* From the sofa the words under the picture need a floor to stand on: the lower half goes to near black behind them. */
+body.tv .watch-ui::before { background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 18%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.82) 54%, rgba(0, 0, 0, 0.95) 78%); }
+/* Motion on a TV moves and fades and does nothing else: no blur behind anything (a Fire TV stick pays for it in frames). */
+body.tv *, body.tv *::before, body.tv *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+/* A TV has no pointer to drag a scrollbar with, and an Android WebView draws a styled one as a 10px strip down the page's right edge. */
+body.tv ::-webkit-scrollbar { display: none; width: 0; height: 0; }
+body.tv * { scrollbar-width: none; }
+/* The wash: the row of tiles sits on a faint pool of the focused title's colour. It is centred 70% down the screen and has gone clear by the billboard's edge (70% − 34% × 0.7 = 46%), so no line shows where the billboard ends. */
+body.tv .fx-wash { display: block; position: fixed; inset: 0; z-index: 9; pointer-events: none; opacity: 0; transition: opacity var(--t-panel) var(--ease); }
+body.tv.bb-on .fx-wash { opacity: 1; }
+.fx-wash i { position: absolute; inset: 0; opacity: 0; transition: opacity var(--t-page) var(--ease); background: radial-gradient(70% 34% at 78% 70%, hsla(var(--wash, 30, 20%, 20%), 0.22), transparent 70%); }
+.fx-wash i.on { opacity: 1; }
+/* One lift for every lit tile, so the ring knows its size before the tile has grown. */
+body.tv .tile:focus .card, body.tv .ptile:focus .poster, body.tv .utile:focus .u-art, body.tv .ecard:focus .ecard-still, body.tv .watch-ui .stile:focus .card { transform: scale(var(--focus-scale)); }
+/* The travelling glow: the edge and the glow on their way from one tile to the next. The tile it is heading for drops its own until it lands. */
+.fx-ring { position: fixed; left: 0; top: 0; z-index: 16; pointer-events: none; opacity: 0; box-shadow: var(--focus); will-change: transform, opacity; transition: transform var(--t-panel) var(--ease), opacity var(--t-focus) var(--ease); }
+.fx-ring.on { opacity: 1; }
+.fx-ring.jump { transition: none; }
+body[data-mode="watch"] .fx-ring, body.modal-open .fx-ring, body.picking .fx-ring, body.in-person .fx-ring { display: none; }
+body.tv .ringed:focus .card, body.tv .ringed:focus .poster, body.tv .ringed:focus .u-art, body.tv .ringed:focus .ecard-still, body.tv .mt.ringed:focus { box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fx-wash, .fx-wash i { transition: none; }
+}
+

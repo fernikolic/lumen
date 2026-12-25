@@ -1,0 +1,82 @@
+{
+ "about": "Lumen's cover picks: one TMDB poster path per title, chosen by eye. Keys are movie:<tmdb id> or tv:<tmdb id>; p is the poster path, t the title (for people reading this file), by says who picked it when it was the owner. A viewer's own choice in Choose a cover always wins. After editing run `node tools/covers.mjs` (checks the file and writes the Apple TV copy).",
+ "brief": "One strong image, the title, nothing else: no billing block, review quotes, laurels or service badges, no collage of faces. Keep the title lettering (most rows show no caption). When the default already does this, leave the title out of the list.",
+ "picks": {
+  "movie:28": {
+   "p": "/yhjv7V36Uwvs2KuE9DhvK4lsR6v.jpg",
+   "t": "Apocalypse Now",
+   "by": "owner"
+  },
+  "movie:1515392": {
+   "p": "/7IuTeIAqC3MF4EWFsA7gqmyihNL.jpg",
+   "t": "Bad Day"
+  },
+  "movie:1536008": {
+   "p": "/wdapRy5pZGjt7P0TO2aQv1I8Jmb.jpg",
+   "t": "Confessions of a Shaman"
+  },
+  "movie:1437511": {
+   "p": "/8sMzu56Nok5WlEXCRdflEgshYQO.jpg",
+   "t": "How to Rob a Bank"
+  },
+  "movie:1456349": {
+   "p": "/AsigTfIK70d4KqyUK1NftNoL264.jpg",
+   "t": "It Was Just an Accident",
+   "by": "owner"
+  },
+  "movie:406": {
+   "p": "/vt4gh4S0RKwxT1tiHDmnGNEwJSY.jpg",
+   "t": "La Haine",
+   "by": "owner"
+  },
+  "movie:1339713": {
+   "p": "/s6tr2Pe5ThHWpR97paieQHrH6z2.jpg",
+   "t": "Obsession"
+  },
+  "movie:1381273": {
+   "p": "/mTG2XjRZFyStswKd3E6A3Dg2aFZ.jpg",
+   "t": "Paper Tiger"
+  },
+  "tv:283220": {
+   "p": "/bxXkZhCj5CVLgkEP1Mh4mdy8wM6.jpg",
+   "t": "Quiztopia"
+  },
+  "movie:1423191": {
+   "p": "/guq5cJ43v0qcMtLqrYHe5P9fgFM.jpg",
+   "t": "Resident Evil"
+  },
+  "tv:64840": {
+   "p": "/c6x7ijSymT4kVMqlywwVnmaqyNP.jpg",
+   "t": "Signal"
+  },
+  "tv:256726": {
+   "p": "/yABxxATncLZstHBS0KTsrARE9M1.jpg",
+   "t": "Tantara"
+  },
+  "tv:273247": {
+   "p": "/w1FVDG996PUlq5i5BHQsPksc5o7.jpg",
+   "t": "The Lowdown"
+  },
+  "movie:1368337": {
+   "p": "/kRVe3KHo7cAZaWx8mAi8uVeW2on.jpg",
+   "t": "The Odyssey"
+  },
+  "movie:1458099": {
+   "p": "/kMJjwFSKqCIf1RxUvOZbLjmQK1b.jpg",
+   "t": "The Only Living Pickpocket in New York"
+  },
+  "movie:11798": {
+   "p": "/ok65dQMsf2fWTBYPNyVTymjYtYI.jpg",
+   "t": "This Is England",
+   "by": "owner"
+  },
+  "movie:791523": {
+   "p": "/feyEk59rpGXZHKqej9HkUHOnIg2.jpg",
+   "t": "Wildwood"
+  },
+  "movie:1765072": {
+   "p": "/vzAa3LYFQv3swpc2N0LSk2qIteh.jpg",
+   "t": "You Can See Everything"
+  }
+ }
+}

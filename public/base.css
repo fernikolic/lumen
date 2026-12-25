@@ -1,0 +1,52 @@
+/* Lumen's stylesheet, part 1 of 4: page defaults, bare elements and the animations.
+   Load order matters and is set in index.html: tokens.css, base.css, components.css, pages.css, tv.css.
+   Colours, type, spacing, corners and motion come from tokens.css (generated from tokens.json): use the tokens, never a literal. */
+* { box-sizing: border-box; }
+html { height: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+:focus { outline: none; }
+:focus-visible { border-radius: var(--r-tile); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+body { height: 100%; margin: 0; overflow: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; background: var(--wall); background-color: var(--bg); font: var(--w-regular) var(--fs-label)/1.5 var(--font); letter-spacing: -0.006em; color: var(--text); font-feature-settings: 'cv11', 'ss01'; }
+::selection { background: rgba(var(--c-ivory-rgb), 0.14); }
+h1, h2, h3 { margin: 0; font-weight: var(--w-regular); }
+input { font: inherit; color: var(--c-ivory); }
+select, textarea { color: var(--c-ivory); }
+:root { --ease-io: cubic-bezier(0.65, 0, 0.35, 1); --ember: #ff6b3d; --magenta: #f0357f; --violet: #7a5cff; --mark-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%226.78%22%20y%3D%2217.30%22%20width%3D%220.45%22%20height%3D%2229.40%22%20rx%3D%220.23%22%20fill%3D%22%23000%22%20opacity%3D%220.4%22%2F%3E%3Crect%20x%3D%226.43%22%20y%3D%2220.95%22%20width%3D%221.15%22%20height%3D%2221.25%22%20rx%3D%220.57%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2210.35%22%20y%3D%2211.07%22%20width%3D%220.45%22%20height%3D%2241.85%22%20rx%3D%220.23%22%20fill%3D%22%23000%22%20opacity%3D%220.4%22%2F%3E%3Crect%20x%3D%2210.13%22%20y%3D%2215.57%22%20width%3D%220.88%22%20height%3D%223.58%22%20rx%3D%220.44%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2210.13%22%20y%3D%2222.56%22%20width%3D%220.88%22%20height%3D%2225.87%22%20rx%3D%220.44%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2213.92%22%20y%3D%227.25%22%20width%3D%220.45%22%20height%3D%2249.50%22%20rx%3D%220.23%22%20fill%3D%22%23000%22%20opacity%3D%220.4%22%2F%3E%3Crect%20x%3D%2213.30%22%20y%3D%2211.75%22%20width%3D%221.68%22%20height%3D%229.02%22%20rx%3D%220.84%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2213.30%22%20y%3D%2224.16%22%20width%3D%221.68%22%20height%3D%2228.09%22%20rx%3D%220.84%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2217.49%22%20y%3D%224.59%22%20width%3D%220.45%22%20height%3D%2254.82%22%20rx%3D%220.23%22%20fill%3D%22%23000%22%20opacity%3D%220.4%22%2F%3E%3Crect%20x%3D%2217.11%22%20y%3D%229.09%22%20width%3D%221.20%22%20height%3D%2213.28%22%20rx%3D%220.60%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2217.11%22%20y%3D%2225.77%22%20width%3D%221.20%22%20height%3D%2229.14%22%20rx%3D%220.60%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2221.06%22%20y%3D%222.72%22%20width%3D%220.45%22%20height%3D%2258.57%22%20rx%3D%220.23%22%20fill%3D%22%23000%22%20opacity%3D%220.4%22%2F%3E%3Crect%20x%3D%2220.18%22%20y%3D%227.22%22%20width%3D%222.21%22%20height%3D%2216.76%22%20rx%3D%221.10%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2220.18%22%20y%3D%2227.38%22%20width%3D%222.21%22%20height%3D%2229.40%22%20rx%3D%221.10%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2224.63%22%20y%3D%221.46%22%20width%3D%220.45%22%20height%3D%2261.08%22%20rx%3D%220.23%22%20fill%3D%22%23000%22%20opacity%3D%220.4%22%2F%3E%3Crect%20x%3D%2224.09%22%20y%3D%225.96%22%20width%3D%221.53%22%20height%3D%2219.62%22%20rx%3D%220.77%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2224.09%22%20y%3D%2228.99%22%20width%3D%221.53%22%20height%3D%2229.05%22%20rx%3D%220.77%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2228.20%22%20y%3D%220.74%22%20width%3D%220.45%22%20height%3D%2262.53%22%20rx%3D%220.23%22%20fill%3D%22%23000%22%20opacity%3D%220.4%22%2F%3E%3Crect%20x%3D%2227.06%22%20y%3D%225.24%22%20width%3D%222.74%22%20height%3D%2221.96%22%20rx%3D%221.20%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2227.06%22%20y%3D%2230.59%22%20width%3D%222.74%22%20height%3D%2228.17%22%20rx%3D%221.20%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2231.77%22%20y%3D%220.50%22%20width%3D%220.45%22%20height%3D%2263.00%22%20rx%3D%220.23%22%20fill%3D%22%23000%22%20opacity%3D%220.4%22%2F%3E%3Crect%20x%3D%2231.07%22%20y%3D%225.00%22%20width%3D%221.86%22%20height%3D%2223.80%22%20rx%3D%220.93%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2231.07%22%20y%3D%2232.20%22%20width%3D%221.86%22%20height%3D%2226.80%22%20rx%3D%220.93%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2235.35%22%20y%3D%220.74%22%20width%3D%220.45%22%20height%3D%2262.53%22%20rx%3D%220.23%22%20fill%3D%22%23000%22%20opacity%3D%220.4%22%2F%3E%3Crect%20x%3D%2234.20%22%20y%3D%225.24%22%20width%3D%222.74%22%20height%3D%2225.17%22%20rx%3D%221.20%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2234.20%22%20y%3D%2233.81%22%20width%3D%222.74%22%20height%3D%2224.96%22%20rx%3D%221.20%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2238.92%22%20y%3D%221.46%22%20width%3D%220.45%22%20height%3D%2261.08%22%20rx%3D%220.23%22%20fill%3D%22%23000%22%20opacity%3D%220.4%22%2F%3E%3Crect%20x%3D%2238.38%22%20y%3D%225.96%22%20width%3D%221.53%22%20height%3D%2226.05%22%20rx%3D%220.77%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2238.38%22%20y%3D%2235.41%22%20width%3D%221.53%22%20height%3D%2222.62%22%20rx%3D%220.77%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2242.49%22%20y%3D%222.72%22%20width%3D%220.45%22%20height%3D%2258.57%22%20rx%3D%220.23%22%20fill%3D%22%23000%22%20opacity%3D%220.4%22%2F%3E%3Crect%20x%3D%2241.61%22%20y%3D%227.22%22%20width%3D%222.21%22%20height%3D%2226.40%22%20rx%3D%221.10%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2241.61%22%20y%3D%2237.02%22%20width%3D%222.21%22%20height%3D%2219.76%22%20rx%3D%221.10%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2246.06%22%20y%3D%224.59%22%20width%3D%220.45%22%20height%3D%2254.82%22%20rx%3D%220.23%22%20fill%3D%22%23000%22%20opacity%3D%220.4%22%2F%3E%3Crect%20x%3D%2245.68%22%20y%3D%229.09%22%20width%3D%221.20%22%20height%3D%2226.14%22%20rx%3D%220.60%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2245.68%22%20y%3D%2238.63%22%20width%3D%221.20%22%20height%3D%2216.28%22%20rx%3D%220.60%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2249.63%22%20y%3D%227.25%22%20width%3D%220.45%22%20height%3D%2249.50%22%20rx%3D%220.23%22%20fill%3D%22%23000%22%20opacity%3D%220.4%22%2F%3E%3Crect%20x%3D%2249.02%22%20y%3D%2211.75%22%20width%3D%221.68%22%20height%3D%2225.09%22%20rx%3D%220.84%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2249.02%22%20y%3D%2240.24%22%20width%3D%221.68%22%20height%3D%2212.02%22%20rx%3D%220.84%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2253.20%22%20y%3D%2211.07%22%20width%3D%220.45%22%20height%3D%2241.85%22%20rx%3D%220.23%22%20fill%3D%22%23000%22%20opacity%3D%220.4%22%2F%3E%3Crect%20x%3D%2252.99%22%20y%3D%2215.57%22%20width%3D%220.88%22%20height%3D%2222.87%22%20rx%3D%220.44%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2252.99%22%20y%3D%2241.84%22%20width%3D%220.88%22%20height%3D%226.58%22%20rx%3D%220.44%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2256.77%22%20y%3D%2217.30%22%20width%3D%220.45%22%20height%3D%2229.40%22%20rx%3D%220.23%22%20fill%3D%22%23000%22%20opacity%3D%220.4%22%2F%3E%3Crect%20x%3D%2256.43%22%20y%3D%2221.80%22%20width%3D%221.15%22%20height%3D%2218.25%22%20rx%3D%220.57%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E"); }
+::-webkit-scrollbar-thumb { background: rgba(var(--c-ivory-rgb), 0.18); }
+
+/* Animations */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 50% { opacity: 0.3; } }
+@keyframes viewIn { from { opacity: 0; transform: translateY(14px); } }
+@keyframes heroIn { from { opacity: 0; transform: translateY(18px); filter: blur(4px); } }
+@keyframes shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@keyframes eq { 0%, 100% { height: 3px; } 50% { height: 10px; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: translate(-50%, -47%) scale(0.97); } }
+@keyframes palIn { from { opacity: 0; transform: translateX(-50%) translateY(-8px) scale(0.98); } }
+@keyframes toastIn { from { opacity: 0; transform: translateY(12px) scale(0.97); } }
+@keyframes obScroll { to { transform: translateX(-50%); } }
+@keyframes shake { 20%, 60% { transform: translate(calc(-50% - 10px), -50%); } 40%, 80% { transform: translate(calc(-50% + 10px), -50%); } }
+@keyframes menuIn { from { opacity: 0; transform: scale(0.96) translateY(-4px); } }
+@keyframes lamp { from { transform: scale(0.6); opacity: 0; filter: blur(12px); } 60% { opacity: 1; filter: blur(0); } to { transform: scale(1); } }
+@keyframes eclipse { from { transform: translate(-60%, 60%); } to { transform: none; } }
+@keyframes splashOut { to { opacity: 0; visibility: hidden; } }
+@keyframes ray { 40% { transform: scaleY(0.55); } }
+@keyframes rise { from { transform: scaleY(0); opacity: 0; } }
+@keyframes kenburns { from { transform: scale(1.04); } to { transform: scale(1.12) translate(-1%, -1%); } }
+@keyframes dot { from { transform: scaleX(0); } }
+@keyframes markSweep { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+@keyframes sheen { to { background-position: -40% 0; } }
+@keyframes pullLine { from { opacity: 0; transform: translateY(10px); } }
+@keyframes sfSkel { to { background-position: -150% 0; } }
+@keyframes sfDrift { from { transform: scale(1.0); } to { transform: scale(1.09); } }
+@keyframes sfIn { from { opacity: 0; transform: translateY(14px); } }
+@keyframes sfqFill { from { width: 0; } to { width: 100%; } }
+@keyframes genresIn { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+@keyframes liveDot { 70% { box-shadow: 0 0 0 6px rgba(var(--c-live-rgb), 0); } 100% { box-shadow: 0 0 0 0 rgba(var(--c-live-rgb), 0); } }
+@keyframes we-in { from { transform: translateX(40px); opacity: 0; } }

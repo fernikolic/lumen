@@ -1,0 +1,26 @@
+{
+  "name": "lumen",
+  "version": "2.0.0",
+  "private": true,
+  "description": "An IPTV player for Apple TV, Fire TV, Android TV and the browser. Xtream Codes and M3U.",
+  "license": "MIT",
+  "author": "Fernando Nikolic",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fernikolic/lumen.git"
+  },
+  "type": "module",
+  "scripts": {
+    "start": "node server.js --open",
+    "dev": "node server.js",
+    "demo": "node tools/fake-provider.mjs --open",
+    "test": "node tools/check.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "lightningcss": "1.28.2"
+  }
+}

@@ -1,0 +1,103 @@
+/* Lumen's stylesheet, part 2 of 4: pieces used on more than one screen (buttons, chips, tiles, menus, toasts, switches).
+   A rule lives here only when nothing in pages.css has to come before it. Rules keep the order they were written in. */
+.grow { flex: 1; }
+.i { width: 18px; height: 18px; flex: none; display: block; }
+.i.fill { fill: currentColor; }
+.stile .cap { padding-top: 6px; }
+.stile .cap b { font-size: var(--fs-caption); }
+.osd b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn.sm { gap: 7px; }
+.btn.sm .i { width: 16px; height: 16px; }
+.btn .kbd { margin-left: 2px; }
+.row-head .see .i { width: 14px; height: 14px; }
+.row-head .hide-row .i { width: 14px; height: 14px; }
+.arrow.l { left: 0; }
+.card img.ok { opacity: 1; }
+.tile:hover .card, .tile:focus-visible .card, .tile.kfocus .card { transition-delay: 0.06s; }
+.tile.on:hover .card, .tile.on:focus-visible .card { box-shadow: inset 0 0 0 2px var(--c-ivory), 0 24px 48px -16px rgba(0,0,0,0.9); }
+.tile:hover .card img.ok { transform: scale(calc(var(--lz, 1) * 1.04)) translate(var(--lx, 0), var(--ly, 0)); }
+.tile:focus-visible { outline: none; }
+.tile:focus-visible .card { outline-offset: 3px; }
+.cap small { font-size: var(--fs-caption); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile:hover .cap b, .tile.on .cap b, .tile:focus-visible .cap b { color: var(--text); }
+.eq i:nth-child(2) { animation-delay: -0.3s; }
+.eq i:nth-child(3) { animation-delay: -0.6s; }
+.filter input::placeholder { color: var(--faint); }
+.empty h3 { color: var(--text); font-size: var(--fs-row); font-weight: var(--w-bold); letter-spacing: -0.02em; }
+.modal-hero .mark svg { width: 22px; height: 22px; }
+.seg button { flex: 1; }
+.seg.inline button { flex: none; padding: 0 14px; }
+.field > span em { font-style: normal; color: var(--faint); font-weight: var(--w-regular); margin-left: 4px; }
+.field input:focus { border-color: rgba(var(--fg), 0.45); box-shadow: 0 0 0 4px rgba(var(--fg), 0.06); }
+.field input::placeholder { color: var(--faint); }
+.tile:hover .card::after, .tile.kfocus .card::after { opacity: 1; }
+.card .prog i { display: block; height: 100%; }
+.cap small span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.mark.big svg { width: 30px; height: 30px; }
+.modal-head.center .pav { margin-bottom: 12px; }
+.menu-item > span:not(.menu-check):not(.pav) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile:hover .card .prog, .tile.kfocus .card .prog { right: 44px; }
+.poster .prog i { display: block; height: 100%; }
+.ptile:focus-visible .poster { outline: 2px solid var(--c-ivory); outline-offset: 3px; }
+.ptile .cap small { display: block; }
+.mark svg { width: 100%; height: 100%; overflow: visible; }
+.brand:hover .mark rect { animation: ray 0.9s var(--ease) both; animation-delay: calc(var(--i) * 28ms); }
+.mark rect { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) {
+  .skel, .card, .poster { animation: none !important; }
+  .brand:hover .mark rect { animation: none; }
+}
+.mark .t { fill: var(--c-ivory); }
+.btn.glass.on .i { color: var(--c-ivory); }
+.modal-head h3 { font-weight: var(--w-regular); font-size: var(--fs-row); letter-spacing: -0.02em; }
+.card:has(> img:not(.ok)) { background-size: 250% 100%; animation: shimmer 1.6s linear infinite; }
+.poster:has(> img:not(.ok)) { background-color: var(--c-surface2); background-image: linear-gradient(100deg, rgba(var(--c-ivory-rgb), 0.0) 30%, rgba(var(--c-surface2-rgb), 0.65) 48%, rgba(var(--c-ivory-rgb), 0.0) 66%); background-size: 250% 100%; animation: shimmer 1.6s linear infinite; }
+.face-img i { font-style: normal; font-size: var(--fs-row); color: var(--muted); }
+.row-head h2.has-logo { display: flex; align-items: center; gap: 10px; }
+.brand.big .mark svg { width: 30px; height: 30px; }
+.row-head .count, h1 + .count { display: none !important; }
+.cap small.now { color: var(--muted); margin-top: 2px; }
+.cap small em { margin-left: auto; flex: none; font: var(--w-medium) var(--fs-caption) var(--mono); font-style: normal; font-family: var(--font); font-size: var(--fs-caption); color: var(--faint); }
+.card .live-eq .eq i { background: var(--c-ivory); }
+.tile.on .card .prog i { background: var(--accent) !important; border-radius: inherit; }
+.tile.on .card .prog { left: 88px; bottom: 17px; }
+.poster img.ok ~ .p-word { visibility: hidden; }
+.row[data-id="cont"] .track-wrap::before { display: none; }
+.ptile:hover .poster::after, .utile:hover .u-art::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .ptile .poster { transform: none !important; }
+}
+.poster img:not(.ok) ~ .p-word { visibility: hidden; }
+/* Nine places 1.6 posters wide, then the tenth at 2.2: two figures need the room, and a wider last column keeps the row's end gutter. */
+.t10-track { gap: 14px !important; --t10: calc(var(--pw) * 1.6); grid-auto-columns: var(--t10) var(--t10) var(--t10) var(--t10) var(--t10) var(--t10) var(--t10) var(--t10) var(--t10) calc(var(--pw) * 2.2) !important; }
+.tile .cap small.now span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile .cap small.now em { flex: none; font: var(--w-regular) var(--fs-caption)/1.3 var(--font); color: rgba(var(--c-ivory-rgb), 0.42); }
+.modal.settings .modal-head h3 { font: var(--w-bold) var(--fs-page)/1.1 var(--font); letter-spacing: -0.035em; color: var(--c-ivory); }
+.modal.settings .set-row.act:focus-visible { background: rgba(var(--c-ivory-rgb), 0.06); box-shadow: inset 0 0 0 2px var(--c-ivory); border-radius: var(--r-tile); }
+.modal.connect > .seg button { flex: 1; min-width: 0; padding: 0 10px; white-space: nowrap; }
+.modal.connect .row2 > * { min-width: 0; }
+@media (max-height: 560px) {
+  .modal.connect .modal-head h3 { font-size: var(--fs-row); }
+  .modal.connect .modal-head p { font-size: var(--fs-caption); margin-top: 2px; }
+  .modal.connect .modal-head + div[style] { height: 10px !important; }
+}
+.mt-mid em { font: var(--w-bold) var(--fs-body)/1 var(--font); font-style: normal; }
+.modal-root .modal.settings .modal-head h3 { font: var(--w-medium) var(--fs-page)/1.15 var(--serif); letter-spacing: -0.01em; color: var(--c-ivory); }
+.modal-root .modal.settings .modal-close:hover { background: var(--c-surface2); color: var(--c-ivory); box-shadow: inset 0 0 0 1.5px var(--c-ivory); }
+.modal-root select, .modal-root textarea { color: var(--c-ivory); }
+.modal-root .field > span { color: var(--c-muted); }
+.modal-root .field input:focus, .modal-root .pin-boxes input:focus { background: var(--c-surface3); box-shadow: 0 -2px 0 var(--c-ivory) inset; border: 0; }
+.modal-root .seg button:hover { color: var(--c-ivory) !important; }
+.modal-root .seg button.on, .modal-root .cz-tabs button.on, .modal-root .cz-mode button.on { color: var(--c-ivory) !important; }
+.modal-root .seg button.on::after { height: 3px; }
+.modal-root .set-group h4 { color: var(--c-ivory); font: var(--w-bold) var(--fs-label)/1.2 var(--font); margin-left: 2px; }
+.modal-root .modal.settings .set-row.act:focus-visible, .modal-root .modal.settings .gitem:focus-visible { background: rgba(var(--c-ivory-rgb), 0.1); box-shadow: inset 0 0 0 2px var(--c-ivory); border-radius: var(--r-tile); }
+.modal-root .modal.connect .modal-head, .modal-root .modal.connect .modal-body { padding-left: 22px; padding-right: 22px; }
+.modal-root .modal.connect .modal-head h3 { font-size: var(--fs-page); }
+.modal-root .modal.connect > .seg { margin: 0 22px; }
+.modal-root .modal.connect .modal-foot { padding-left: 22px; padding-right: 22px; flex-wrap: wrap; flex-direction: row-reverse; }
+.modal-root .modal.connect #connectBtn { flex: 1 1 100%; height: 50px; font-size: var(--fs-label); order: -2; }
+.modal-root .modal.connect .modal-foot [data-close].btn { flex: 1 1 100%; height: 44px; order: -1; }
+.modal-root .modal.connect #demoBtn { margin-right: auto; padding-top: 6px; }
+.modal-root .modal.connect .modal-hero .mark { background: none; }
+.seg:not(.cz-tabs):not(.cz-mode) button.on { color: var(--c-ivory) !important; }

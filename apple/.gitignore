@@ -1,0 +1,11 @@
+Lumen.xcodeproj/
+Lumen.xcworkspace/
+Pods/
+LumenCore/.build/
+DerivedData/
+build/
+LumenTV/DevSource.json
+.team
+.bundle-id
+.swiftpm/
+xcuserdata/

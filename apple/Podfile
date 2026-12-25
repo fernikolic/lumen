@@ -1,0 +1,14 @@
+# VLCKit from VideoLAN's official pod: plays MKV, HEVC, AC-3/DTS and switches audio tracks.
+platform :tvos, '17.0'
+use_frameworks!
+
+target 'LumenTV' do
+  pod 'TVVLCKit', '~> 3.6'
+end
+
+# The pod still declares tvOS 10.2, which current Xcode refuses.
+post_install do |installer|
+  installer.pods_project.targets.each do |t|
+    t.build_configurations.each { |c| c.build_settings['TVOS_DEPLOYMENT_TARGET'] = '17.0' }
+  end
+end

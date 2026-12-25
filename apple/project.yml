@@ -1,0 +1,55 @@
+# Apple TV app. From this folder: `./build.sh` (xcodegen + pod install), then open Lumen.xcworkspace.
+# build.sh fills in LUMEN_TEAM and LUMEN_BUNDLE_ID.
+# Lumen.xcodeproj, Lumen.xcworkspace and Pods/ are generated: don't edit them by hand.
+name: Lumen
+options:
+  bundleIdPrefix: app.lumen
+  deploymentTarget:
+    tvOS: "17.0"
+packages:
+  LumenCore:
+    path: LumenCore
+targets:
+  LumenTV:
+    type: application
+    platform: tvOS
+    sources:
+      - path: LumenTV
+      # Award winners for the curated shelves: one file for both apps.
+      - path: ../public/lists/awards.json
+        buildPhase: resources
+    dependencies:
+      - package: LumenCore
+    # DevSource.json carries your own provider login and keys for private installs (tools/dev-source.py writes
+    # it). It rides in Debug builds only. Any other configuration (Release, an archive for TestFlight or the App Store)
+    # has it removed from the bundle here, before signing, so an upload can never contain a login.
+    postBuildScripts:
+      - name: Keep the private login out of anything but Debug
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "${CONFIGURATION}" != "Debug" ]; then
+            rm -f "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/DevSource.json"
+          fi
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ${LUMEN_BUNDLE_ID}
+        PRODUCT_NAME: Lumen
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_KEY_CFBundleDisplayName: Lumen
+        ASSETCATALOG_COMPILER_APPICON_NAME: "App Icon & Top Shelf Image"
+        # Swift 5 mode: VLCKit is Objective-C with delegate callbacks, strict concurrency adds nothing here.
+        SWIFT_VERSION: "5.0"
+        ENABLE_BITCODE: NO
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ${LUMEN_TEAM}
+    info:
+      path: LumenTV/Info.plist
+      properties:
+        CFBundleDisplayName: Lumen
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UIRequiredDeviceCapabilities: [arm64]
+        # IPTV providers serve plain http.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true

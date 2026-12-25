@@ -1,0 +1,19 @@
+# Your own logins, library and caches. Never commit these.
+lumen.config.json
+data/
+.cache/
+*.log
+
+# Builds and dependencies
+node_modules/
+dist/
+.DS_Store
+
+# Working files that stay on one machine: snapshots, design reviews against a real library, the launch video
+.pre-*.tgz
+.impeccable/
+.claude/*
+!.claude/launch.json
+DESIGN_AUDIT.md
+design-audit/
+launch-video/
