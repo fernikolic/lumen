@@ -1160,6 +1160,7 @@ body.in-detail .topbar.solid, body.in-person .topbar.solid { background: linear-
 .set-text b { font-weight: var(--w-medium); font-size: var(--fs-label); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .set-text small { color: rgba(var(--c-ivory-rgb), 0.52); font-size: var(--fs-body); line-height: 1.35; }
 .set-val { flex: none; color: rgba(var(--c-ivory-rgb), 0.55); font-size: var(--fs-label); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.set-logo { flex: none; width: 92px; height: 12px; }
 .set-ico { flex: none; width: 38px; height: 38px; border-radius: var(--r-tile); display: grid; place-items: center; background: var(--c-ivory); color: var(--c-accent-ink); }
 .set-ico .i { width: 19px; height: 19px; }
 .set-status { flex: none; display: inline-flex; align-items: center; gap: 7px; color: rgba(var(--c-ivory-rgb), 0.6); font: var(--w-medium) var(--fs-body)/1 var(--font); white-space: nowrap; }

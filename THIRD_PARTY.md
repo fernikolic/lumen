@@ -6,6 +6,7 @@
 |---|---|---|
 | [hls.js](https://github.com/video-dev/hls.js) 1.5.17 | `public/lib/hls.min.js` | Apache-2.0, © Dailymotion |
 | [mpegts.js](https://github.com/xqq/mpegts.js) 1.7.3 | `public/lib/mpegts.js` | Apache-2.0, © Bilibili and magicxqq |
+| [TMDB logo](https://www.themoviedb.org/about/logos-attribution) | `public/img/tmdb.svg`, `apple/LumenTV/Assets.xcassets/TMDB.imageset` | TMDB's trademark, used under its API terms. Outside this project's MIT license |
 | Award winners and Criterion titles from [Wikidata](https://www.wikidata.org) | `public/lists/awards.json` | CC0 |
 
 The Apache license text is in `public/lib/LICENSE-APACHE.txt`.

@@ -91,9 +91,12 @@ struct SettingsView: View {
                         row("My teams", (model.data.teams ?? []).isEmpty ? "Follow teams and get a heads-up when they play" : (model.data.teams ?? []).joined(separator: ", ")) { Button("Edit") { customizeTab = 2; customize = true }.buttonStyle(.lamp(compact: true)) }
                     }
                 }
-                // Same words as the web's Credits. TMDB's terms ask for this notice, so don't reword the first row.
+                // Same words as the web's Credits. TMDB's terms ask for this notice and its logo, so don't reword the first row,
+                // recolour the logo or make it bigger than Lumen's own mark.
                 section("Credits") {
-                    row("TMDB", "This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.") { EmptyView() }
+                    row("TMDB", "This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.") {
+                        Image("TMDB").resizable().scaledToFit().frame(width: 170, height: 22).accessibilityLabel("TMDB logo")
+                    }
                     row("Logos, crests and lists", "Channel logos from iptv-org, team crests from TheSportsDB, award winners from Wikidata, subtitles from OpenSubtitles.") { EmptyView() }
                 }
                 section("Reset") {

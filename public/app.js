@@ -1915,7 +1915,7 @@ function openSettings() {
         <section class="set-group">
           <h4>Credits</h4>
           <div class="set-card">
-            <div class="set-row"><span class="set-text"><b>TMDB</b><small>This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</small></span></div>
+            <div class="set-row"><span class="set-text"><b>TMDB</b><small>This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</small></span><img class="set-logo" src="img/tmdb.svg" alt="TMDB logo"></div>
             <div class="set-row"><span class="set-text"><b>Logos, crests and lists</b><small>Channel logos from iptv-org, team crests from TheSportsDB, award winners from Wikidata, subtitles from OpenSubtitles.</small></span></div>
           </div>
         </section>
