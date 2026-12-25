@@ -162,15 +162,20 @@ class LocalServer(private val ctx: Context, port: Int) : NanoHTTPD("127.0.0.1", 
     }
 
     /* ---------- profiles, sources, playlists ---------- */
-    @Synchronized private fun state(s: IHTTPSession): Response = when (s.method) {
-        Method.GET -> text(200, if (stateFile.exists()) stateFile.readText() else "null", "application/json")
-        Method.PUT -> {
-            val b = body(s, 60_000_000)
-            JSONObject(b)
-            val tmp = File(stateFile.path + ".tmp"); tmp.writeText(b); tmp.renameTo(stateFile)
-            text(204, "")
+    // Saving has a lock of its own. It used to share one with the logo list below, whose download can take many seconds:
+    // a save made meanwhile waited for it, and was lost if the app closed first.
+    private val stateLock = Any()
+    private fun state(s: IHTTPSession): Response = synchronized(stateLock) {
+        when (s.method) {
+            Method.GET -> text(200, if (stateFile.exists()) stateFile.readText() else "null", "application/json")
+            Method.PUT -> {
+                val b = body(s, 60_000_000)
+                JSONObject(b)
+                val tmp = File(stateFile.path + ".tmp"); tmp.writeText(b); tmp.renameTo(stateFile)
+                text(204, "")
+            }
+            else -> text(405, "")
         }
-        else -> text(405, "")
     }
 
     /* ---------- channel logos (iptv-org) ---------- */
