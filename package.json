@@ -1,6 +1,6 @@
 {
   "name": "lumen",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "private": true,
   "description": "An IPTV player for Apple TV, Fire TV, Android TV and the browser. Xtream Codes and M3U.",
   "license": "MIT",

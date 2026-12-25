@@ -37,8 +37,8 @@ android {
         applicationId = "app.lumen.tv"
         minSdk = 25
         targetSdk = 35
-        versionCode = 2
-        versionName = "2.0.1"
+        versionCode = 3
+        versionName = "2.0.2"
     }
 
     flavorDimensions += "dist"
