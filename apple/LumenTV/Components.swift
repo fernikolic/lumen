@@ -947,6 +947,13 @@ struct LampField: View {
     }
 }
 
+/// The system's own field turns white in focus: what's typed on it turns dark with it, or it can't be read.
+struct FieldInk: ViewModifier {
+    @FocusState private var focused: Bool
+    func body(content: Content) -> some View { content.focused($focused).foregroundStyle(focused ? Theme.accentInk : Theme.text) }
+}
+extension View { func fieldInk() -> some View { modifier(FieldInk()) } }
+
 /// "Play" with a spinner in place of the icon while a series' episodes are fetched.
 struct PlayLabel: View {
     @EnvironmentObject var router: Router

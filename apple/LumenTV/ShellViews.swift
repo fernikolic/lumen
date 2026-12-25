@@ -347,6 +347,7 @@ struct ProfilePicker: View {
     @State private var manage = false
     @State private var pinFor: Profile?
     @State private var editing: Profile?
+    @State private var unlocked: Profile?
     @State private var adding = false
     /// The picker has been shown in this run (pickerSeen in app.js). Its first showing is the one that opens out.
     static var seen = false
@@ -412,14 +413,15 @@ struct ProfilePicker: View {
             let hold = opening && !still && Date().timeIntervalSince(model.born) < 2 ? Lamp.launchHold : 0
             if hold > 0 { DispatchQueue.main.asyncAfter(deadline: .now() + hold) { out = true } } else { out = true }
         }
-        .sheet(item: $pinFor) { p in PinPrompt(profile: p) { model.enter(p) }.lampSheet() }
+        // The editor opens once the PIN's sheet is gone: tvOS shows one sheet at a time.
+        .sheet(item: $pinFor, onDismiss: { if let p = unlocked { unlocked = nil; editing = p } }) { p in PinPrompt(profile: p) { if manage { unlocked = p } else { model.enter(p) } }.lampSheet() }
         .sheet(item: $editing) { p in ProfileEditor(profile: p).lampSheet() }
         .sheet(isPresented: $adding) { ProfileEditor(profile: nil).lampSheet() }
     }
 
     func pick(_ p: Profile) {
-        if manage { editing = p; return }
-        if p.pin != nil && p.id != model.pid { pinFor = p } else { model.enter(p) }
+        // A locked profile asks for its PIN before it can be edited too: the editor removes PINs and deletes profiles.
+        if p.pin != nil && p.id != model.pid { pinFor = p } else if manage { editing = p } else { model.enter(p) }
     }
 }
 
@@ -460,7 +462,7 @@ struct PinPrompt: View {
             Avatar(name: profile.name, hue: profile.hue, size: 140)
             Text("\(profile.name) is locked").font(.lumenSerif(Theme.Size.page))
             Text("Enter the four-digit PIN.").foregroundStyle(Theme.muted)
-            SecureField("PIN", text: $pin).keyboardType(.numberPad).frame(width: 400)
+            SecureField("PIN", text: $pin).fieldInk().keyboardType(.numberPad).frame(width: 400)
                 .offset(x: shake ? 20 : 0)
                 .onChange(of: pin) { _, v in
                     let d = v.filter(\.isNumber); if d != v { pin = d }
@@ -493,7 +495,7 @@ struct ProfileEditor: View {
             HStack(spacing: 40) {
                 Avatar(name: name.isEmpty ? "?" : name, hue: hue, size: 140)
                 VStack(alignment: .leading, spacing: 20) {
-                    TextField("Who’s this for?", text: $name).frame(width: 700)
+                    TextField("Who’s this for?", text: $name).fieldInk().frame(width: 700)
                     HStack(spacing: 14) {
                         ForEach(Profiles.hues, id: \.self) { h in
                             // The colour picked wears the amber ring; the one in focus lifts and glows.
@@ -501,7 +503,7 @@ struct ProfileEditor: View {
                                 .buttonStyle(FocusLift()).lampGlow(Theme.Focus.glow).accessibilityLabel("Colour \(h)")
                         }
                     }
-                    SecureField(profile?.pin != nil ? "••••" : "No PIN", text: $pin).keyboardType(.numberPad).frame(width: 400)
+                    SecureField(profile?.pin != nil ? "••••" : "No PIN", text: $pin).fieldInk().keyboardType(.numberPad).frame(width: 400)
                     Text(profile?.pin != nil ? "PIN set. Type a new one to change it" : "PIN, optional, 4 digits").font(.system(size: Theme.Size.caption)).foregroundStyle(Theme.muted)
                     if profile?.pin != nil { Toggle("Remove the PIN", isOn: $removePin).toggleStyle(LitToggle()).frame(width: 560) }
                 }
@@ -512,6 +514,8 @@ struct ProfileEditor: View {
                 Button("Cancel") { dismiss() }.buttonStyle(.lamp())
                 Button(profile == nil ? "Add profile" : "Save") { save() }.buttonStyle(.lamp(.primary))
             }
+            // Down from the PIN field reaches the buttons, which sit to its right.
+            .focusSection()
         }
         .padding(80)
         .onAppear { if let p = profile { name = p.name; hue = p.hue } else { hue = Profiles.hues[model.db.profiles.count % 8] } }
@@ -561,13 +565,13 @@ struct SignInView: View {
             // Same tabs as the web, less File: a TV has no files to pick (Android TV hides it too).
             LampTabs(selection: $playlist, options: [("Username & password", false), ("Playlist link", true)])
             if playlist {
-            TextField("Link: http://…/get.php?username=…&password=…", text: $url).autocorrectionDisabled().textInputAutocapitalization(.never)
+            TextField("Link: http://…/get.php?username=…&password=…", text: $url).fieldInk().autocorrectionDisabled().textInputAutocapitalization(.never)
             Text("Paste the full link your provider sent you. It usually has m3u in it.").font(.system(size: Theme.Size.caption)).foregroundStyle(Theme.faint)
                 .fixedSize(horizontal: false, vertical: true)
             } else {
-            TextField("Username", text: $username).autocorrectionDisabled().textInputAutocapitalization(.never)
-            SecureField("Password", text: $password)
-            TextField("Server address, like line.provider.com:8080", text: $server).autocorrectionDisabled().textInputAutocapitalization(.never)
+            TextField("Username", text: $username).fieldInk().autocorrectionDisabled().textInputAutocapitalization(.never)
+            SecureField("Password", text: $password).fieldInk()
+            TextField("Server address, like line.provider.com:8080", text: $server).fieldInk().autocorrectionDisabled().textInputAutocapitalization(.never)
                 .onChange(of: server) { _, v in splitLink(v) }
             Text("Your provider may call it DNS, Host, Portal or URL. If they sent one long link instead, paste it here and the rest fills in.").font(.system(size: Theme.Size.caption)).foregroundStyle(Theme.faint)
                 .fixedSize(horizontal: false, vertical: true)

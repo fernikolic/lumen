@@ -73,7 +73,7 @@ struct SettingsView: View {
                     }
                     if editingKey {
                         HStack(spacing: 20) {
-                            SecureField("TMDB API key or read access token", text: $tmdbKey).frame(width: 800)
+                            SecureField("TMDB API key or read access token", text: $tmdbKey).fieldInk().frame(width: 800)
                             Button("Save") { tmdbNote = "Checking…"; Task { tmdbNote = await model.setTmdbKey(tmdbKey); if tmdbNote.hasPrefix("Connected") { editingKey = false } } }.buttonStyle(.lamp(.primary))
                         }
                     }

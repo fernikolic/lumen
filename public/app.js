@@ -2677,7 +2677,7 @@ function showPicker(manage = false) {
   requestAnimationFrame(() => el.classList.add('open'));
   el.onclick = (e) => {
     const b = e.target.closest('[data-pf]');
-    if (b) { const p = DB.profiles.find((x) => x.id === b.dataset.pf); return manage ? editProfile(p) : pickProfile(p); }
+    if (b) { const p = DB.profiles.find((x) => x.id === b.dataset.pf); return manage ? manageProfile(p) : pickProfile(p); }
     if (e.target.closest('[data-pf-add]')) return editProfile(null);
     if (e.target.closest('[data-pf-manage]')) return showPicker(!manage);
     if (e.target.closest('[data-pf-back]')) return hidePicker();
@@ -2695,9 +2695,13 @@ const pickerOpen = () => document.body.classList.contains('picking');
 
 async function pickProfile(p) {
   if (!p) return;
-  if (p.pin && p.id !== PID && !(await askPin(p))) return;
-  enterProfile(p.id);
+  if (await unlocked(p)) enterProfile(p.id);
 }
+// A locked profile asks for its PIN before it can be edited too: the editor removes PINs and deletes profiles.
+async function manageProfile(p) {
+  if (p && await unlocked(p)) editProfile(p);
+}
+const unlocked = async (p) => !p.pin || p.id === PID || askPin(p);
 
 async function pinHash(id, pin) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`lumen:${id}:${pin}`));
